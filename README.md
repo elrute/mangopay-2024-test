@@ -18,7 +18,7 @@ The ouput should look like:
 
 ## Technical context
 At your disposal, you have a `Payment.Core` project which describes the interface of the model and services classes you will have to **implement or fix**.
-The code in this project should not need to be modified.
+**Existing interfaces** in this project should not need to be modified.
 You also have a `Payment.Test` which describes all the unit tests that have to pass, divided in steps.
 
 As you already understood, your work will take place in the `Payment` project.
@@ -41,7 +41,7 @@ This project should also be able to manage the wallets of users as described in 
 
 ### Mandatory
 1. Make all the tests from **Step1.UserServiceTests** work. #Tips : The current implementation might not be a good one! You might want to change/remove/add some lines
-2. Pay attention to the code. Aren't there code smells ? Couldn't we do better ? **The code should be perfectly expandable and interchangeable**.
+2. Pay attention to the code. Aren't there code smells ? Couldn't we do better ? **The code should be designed for extensibility and have low implementation coupling**.
 3. Make all the tests from **Step2.WalletServiceTests** work
 
 ### Facultative
