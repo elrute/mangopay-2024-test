@@ -38,7 +38,7 @@ namespace Payment.Core.Contract.Service
         /// <param name="user1"></param>
         /// <param name="user2"></param>
         /// <returns></returns>
-        IList<IUser> GetCommonFriends(IUser user1, IUser user2);
+        IReadOnlyList<IUser> GetCommonFriends(IUser user1, IUser user2);
 
         /// <summary>
         /// This method returns the shortest list of users that connects two users by their mutual friends.
@@ -54,6 +54,6 @@ namespace Payment.Core.Contract.Service
         /// <param name="user2"></param>
         /// <param name="maxLevel"></param>
         /// <returns></returns>
-        IList<IUser> GetConnectionList(IUser user1, IUser user2, uint maxLevel);
+        IReadOnlyList<IUser> GetConnectionList(IUser user1, IUser user2, uint maxLevel);
     }
 }
