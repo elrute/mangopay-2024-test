@@ -28,12 +28,12 @@ namespace Payment.Users
         {
             UserMemoryRepository.AddFriend(user1.Id, user2);
         }
-        public IList<IUser> GetCommonFriends(IUser user1, IUser user2)
+        public IReadOnlyList<IUser> GetCommonFriends(IUser user1, IUser user2)
         {
             return UserMemoryRepository.GetCommonFriends(user1.Id, user2.Id);
         }
 
-        public IList<IUser> GetConnectionList(IUser user1, IUser user2, uint maxLevel)
+        public IReadOnlyList<IUser> GetConnectionList(IUser user1, IUser user2, uint maxLevel)
         {
             throw new NotImplementedException();
         }

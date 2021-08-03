@@ -36,7 +36,7 @@ namespace Payment.Users
             }
         }
 
-        public static IList<IUser> GetCommonFriends(string idUser1, string idUser2)
+        public static IReadOnlyList<IUser> GetCommonFriends(string idUser1, string idUser2)
         {
             var user1Friends = _usersFriends[idUser1];
             var user2Friends = FindUser(idUser2).Friends;
