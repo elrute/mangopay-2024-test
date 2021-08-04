@@ -20,11 +20,9 @@ The ouput should look like:
 - Send your bundle to the recruiter
 
 ## Technical context
-At your disposal, you have a `Payment.Core` project which describes the interface of the model and services classes you will have to **implement or fix**.
-**Existing interfaces** in this project should not need to be modified.
-You also have a `Payment.Test` which describes all the unit tests that have to pass, divided in steps.
-
-As you already understood, your work will take place in the `Payment` project.
+At your disposal, you have a `Payment.Core` project which describes the interface of the model and services classes you will have to **implement or fix**.  
+**Existing interfaces** in this project should not need to be modified.  
+You also have a `Payment.Test` which describes all the unit tests that have to pass, divided in steps.  
 
 ## Functional context
 This project should be able to manage users as described in `IUserService`. Which means to:
