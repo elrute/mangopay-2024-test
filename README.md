@@ -2,7 +2,7 @@
 
 ## Before you start
 - Clone the repository from the bundle, using  
-`git clone -b master tech-test-v1.bundle tech-test`  
+`git clone -b master tech-test-v2.bundle tech-test`  
 tech-test behaves like a classic git repository. You can commit, rebase your commits, etc.  
 - Make a separate commit for each step
 - When you are done, from your repository, execute the following command:  
