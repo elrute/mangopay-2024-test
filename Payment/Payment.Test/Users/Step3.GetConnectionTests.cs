@@ -12,7 +12,7 @@ namespace Payment.Test.Users
     public class Step2GetConnectionTests
     {
         [Test]
-        public void Test_Get_GetConnectionList_With_Not_Connected_Users()
+        public void Test_GetConnectionList_With_Not_Connected_Users()
         {
             IUserService sut = new UserService();
             var user1 = sut.CreateUser("John Doe");
@@ -26,7 +26,7 @@ namespace Payment.Test.Users
         }
 
         [Test]
-        public void Test_Get_GetConnectionList_With_Friend_Users()
+        public void Test_GetConnectionList_With_Friend_Users()
         {
             IUserService sut = new UserService();
             var user1 = sut.CreateUser("John Doe");
@@ -37,7 +37,7 @@ namespace Payment.Test.Users
         }
 
         [Test]
-        public void Test_Get_GetConnectionList_With_Users_Having_Connection()
+        public void Test_GetConnectionList_With_Users_Having_Connection()
         {
             IUserService sut = new UserService();
             var user1 = sut.CreateUser("John Doe");
@@ -58,7 +58,7 @@ namespace Payment.Test.Users
         }
 
         [Test]
-        public void Test_Get_GetConnectionList_Should_Return_Shortest_Connection()
+        public void Test_GetConnectionList_Should_Return_Shortest_Connection()
         {
             IUserService sut = new UserService();
             var user1 = sut.CreateUser("John Doe");
@@ -83,7 +83,7 @@ namespace Payment.Test.Users
         }
 
         [Test]
-        public void Test_Get_GetConnectionList_Should_Return_Empty_List_If_MaxLevel_IsReached()
+        public void Test_GetConnectionList_Should_Return_Empty_List_If_MaxLevel_IsReached()
         {
             IUserService sut = new UserService();
             var user1 = sut.CreateUser("John Doe");
