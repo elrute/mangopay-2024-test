@@ -3,7 +3,7 @@
 ## Introduction
 *PLEASE READ CAREFULLY THE FOLLOWING README ENTIRELY AS EACH INSTRUCTION IS IMPORTANT*.
 
-Moreover, this README is written in markdown. So we use formating that can be useful to understand some keypoints. 
+Moreover, this README is written in markdown. So we use formatting that can be useful to understand some keypoints. 
 
 Thus, don't hesitate to use a tool like VS Code or other to preview it.
 
