@@ -27,6 +27,7 @@ namespace Payment.Users
         public void AddFriendship(IUser user1, IUser user2)
         {
             UserMemoryRepository.AddFriend(user1.Id, user2);
+            UserMemoryRepository.AddFriend(user2.Id, user1);
         }
         public IReadOnlyList<IUser> GetCommonFriends(IUser user1, IUser user2)
         {
