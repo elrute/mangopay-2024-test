@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Payment.Core;
 using Payment.Core.Contract.Model;
@@ -22,6 +23,11 @@ namespace Payment.Wallets
 
         public void Contribute(IWallet wallet, IUser author, Money amount)
         {
+            if (amount.Value <= 0)
+            {
+                throw new ArgumentException("Amount must be a positive value");
+            }
+
             wallet.AddAmount(amount);
             wallet.Shares.Add(new Share(author, wallet.Id, amount));
         }
