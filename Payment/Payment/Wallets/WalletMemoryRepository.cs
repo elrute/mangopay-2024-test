@@ -8,7 +8,7 @@ namespace Payment.Wallets
 
         public static Wallet FindWallet(string id)
         {
-            return _wallets[id];
+            return _wallets.ContainsKey(id) ? _wallets[id] : null;
         }
 
         public static void Save(Wallet wallet)
