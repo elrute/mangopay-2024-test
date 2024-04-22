@@ -10,7 +10,7 @@ namespace Payment.Wallets
     {
         public IWallet CreateWallet(IUser owner, Currency currency)
         {
-            var wallet = new Wallet(owner, Currency.EUR);
+            var wallet = new Wallet(owner, currency);
             WalletMemoryRepository.Save(wallet);
             return wallet;
         }
