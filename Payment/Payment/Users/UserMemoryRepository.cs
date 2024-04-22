@@ -6,8 +6,7 @@ namespace Payment.Users
 {
     public class UserMemoryRepository
     {
-        private static Dictionary<string, User> _users = new Dictionary<string, User>();
-        private static Dictionary<string, List<User>> _usersFriends = new Dictionary<string, List<User>>();
+        private static Dictionary<string, User> _users = new Dictionary<string, User>();        
 
         public static User FindUser(string id)
         {
@@ -26,19 +25,16 @@ namespace Payment.Users
 
         public static void AddFriend(string id, IUser friendUser)
         {
-            if (_usersFriends.ContainsKey(id))
+            var user = FindUser(id);
+            if (user != null && !user.Friends.Contains(friendUser))
             {
-                _usersFriends[id].Add(friendUser as User);
-            }
-            else
-            {
-                _usersFriends[id] = new List<User> { friendUser as User };
-            }
+                user.Friends.Add(friendUser);
+            }            
         }
 
         public static IReadOnlyList<IUser> GetCommonFriends(string idUser1, string idUser2)
         {
-            var user1Friends = _usersFriends[idUser1];
+            var user1Friends = FindUser(idUser1).Friends;
             var user2Friends = FindUser(idUser2).Friends;
 
             return user1Friends.Intersect(user2Friends).ToList();
