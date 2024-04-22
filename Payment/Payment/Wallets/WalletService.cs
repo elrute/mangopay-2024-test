@@ -34,7 +34,17 @@ namespace Payment.Wallets
             }
 
             wallet.AddAmount(amount);
-            wallet.Shares.Add(new Share(author, wallet.Id, amount));
+
+            var existingShare = wallet.Shares.FirstOrDefault(s => s.Owner == author);
+
+            if (existingShare != null)
+            {
+                existingShare.AddAmount(amount);
+            }
+            else
+            {
+                wallet.Shares.Add(new Share(author, wallet.Id, amount));
+            }
         }
     }
 }
