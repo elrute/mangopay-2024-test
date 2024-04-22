@@ -6,7 +6,8 @@ namespace Payment.Users
 {
     public class UserMemoryRepository
     {
-        private static Dictionary<string, User> _users = new Dictionary<string, User>();        
+        private static Dictionary<string, User> _users = new Dictionary<string, User>();
+        private static Dictionary<string, List<User>> _reverseIndex = new Dictionary<string, List<User>>();
 
         public static User FindUser(string id)
         {
@@ -22,15 +23,16 @@ namespace Payment.Users
         {
             var toDelete = FindUser(id);
 
-            //remove it from all friends' lists
-            foreach (var user in _users.Values)
+            if (_reverseIndex.ContainsKey(id))
             {
-                if (user.Friends.Contains(toDelete))
+                foreach (var user in _reverseIndex[id])
                 {
                     user.Friends.Remove(toDelete);
                 }
-            }                
 
+                _reverseIndex.Remove(id);
+            }            
+            
             _users.Remove(id);                            
         }
 
@@ -40,7 +42,16 @@ namespace Payment.Users
             if (user != null && !user.Friends.Contains(friendUser))
             {
                 user.Friends.Add(friendUser);
-            }            
+
+                if (_reverseIndex.ContainsKey(friendUser.Id))
+                {
+                    _reverseIndex[friendUser.Id].Add(user);
+                }
+                else
+                {
+                    _reverseIndex.Add(friendUser.Id, new[] { user }.ToList());
+                }
+            }     
         }
 
         public static IReadOnlyList<IUser> GetCommonFriends(string idUser1, string idUser2)
