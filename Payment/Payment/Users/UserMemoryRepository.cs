@@ -20,7 +20,18 @@ namespace Payment.Users
 
         public static void Delete(string id)
         {
-            _users.Remove(id);
+            var toDelete = FindUser(id);
+
+            //remove it from all friends' lists
+            foreach (var user in _users.Values)
+            {
+                if (user.Friends.Contains(toDelete))
+                {
+                    user.Friends.Remove(toDelete);
+                }
+            }                
+
+            _users.Remove(id);                            
         }
 
         public static void AddFriend(string id, IUser friendUser)
