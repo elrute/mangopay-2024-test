@@ -28,6 +28,11 @@ namespace Payment.Wallets
                 throw new ArgumentException("Amount must be a positive value");
             }
 
+            if (amount.Currency != wallet.Amount.Currency)
+            {
+                throw new ArgumentException("Currency must be the same as the wallet's");
+            }
+
             wallet.AddAmount(amount);
             wallet.Shares.Add(new Share(author, wallet.Id, amount));
         }
