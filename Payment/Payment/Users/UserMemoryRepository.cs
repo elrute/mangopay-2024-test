@@ -10,7 +10,7 @@ namespace Payment.Users
 
         public static User FindUser(string id)
         {
-            return _users[id];
+            return _users.ContainsKey(id) ? _users[id] : null;
         }
 
         public static void Save(User user)
